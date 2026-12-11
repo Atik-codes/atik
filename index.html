@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atik: Portfolio</title>
+<meta name="claude:search" content="A dark, minimalist personal portfolio template with gold accents. Visitors can filter projects by skill, open project details, applaud work, and draft a message. It has hero, projects, skills, about and contact sections, with GitHub, email and social links and five floating animal guides to find and click.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Theme: Classic Engineering & Carpenter Blueprint ===== */
+:root {
+  --bg: #0b3968;          /* Classic Blueprint Cobalt Blue */
+  --bg-dark: #07284a;     /* Deeper Navy for Nav & Inputs */
+  --card: #0e4680;        /* Blueprint Panel Blue */
+  --card-hover: #135294;
+  --line: rgba(255, 255, 255, 0.25);
+  --text: #ffffff;        /* Crisp Drafting White */
+  --muted: #b8d4f0;       /* Soft Blueprint Cyan-White */
+  --gold: #ffcc33;        /* Carpenter Pencil / Drafting Yellow */
+  --cyan: #5ce1e6;        /* Technical Measurement Cyan */
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+*, *::before, *::after { box-sizing: inherit; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px)); }
+
+body {
+  background-color: var(--bg);
+  /* Pure CSS Blueprint Grid: 100px major grid lines + 20px minor sub-grid lines */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  background-position: -1px -1px;
+  color: var(--text);
+  font: 400 1.05rem/1.65 Figtree, system-ui, sans-serif;
+}
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg-dark); z-index: 10; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; line-height: 1.1; }
+h1 { font-size: clamp(2.6rem, 8vw, 5.5rem); max-width: 14ch; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: .6rem; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+/* Technical Drafting Nav */
+nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  background: var(--bg-dark);
+  border-bottom: 1px solid var(--line);
+  z-index: 9;
+}
+nav .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding-block: .9rem; }
+nav a { text-decoration: none; color: var(--muted); transition: color .15s; }
+nav a:hover, nav a.on { color: var(--gold); }
+.links { display: flex; gap: 1.2rem; font-size: .95rem; }
+
+section { padding-block: 5rem; position: relative; }
+.hero { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; }
+.sub { color: var(--muted); max-width: 52ch; }
+.row { display: flex; flex-wrap: wrap; gap: .7rem; }
+
+button, .btn {
+  font: 600 .95rem Figtree, system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg-dark);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: .6rem 1.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+button:hover, .btn:hover {
+  border-color: var(--gold);
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+.primary, button[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #07284a;
+}
+.primary:hover, button[aria-pressed="true"]:hover {
+  background: #ffd966;
+  color: #07284a;
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Blueprint Schematic Cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.2rem; margin-top: 1.5rem; }
+.card {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(4, 21, 41, 0.35);
+  transition: transform .2s ease, border-color .2s ease, background-color .2s ease;
+}
+button.card:hover {
+  border-color: var(--cyan);
+  background: var(--card-hover);
+  transform: translateY(-3px);
+}
+button.card { text-align: left; font-weight: 400; display: flex; flex-direction: column; gap: .7rem; min-height: 210px; }
+.card h3 { font-size: 1.35rem; }
+.card p { color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; }
+.tags span {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--cyan);
+  background: rgba(92, 225, 230, 0.1);
+  border: 1px solid rgba(92, 225, 230, 0.35);
+  border-radius: 4px;
+  padding: .1rem .5rem;
+}
+.card .row { margin-top: 1rem; }
+
+dialog { background: var(--bg-dark); color: var(--text); border: 2px solid var(--gold); border-radius: 12px; padding: 1.8rem; width: min(520px, 100% - 2rem); margin: auto; }
+dialog::backdrop { background: rgba(4, 18, 36, 0.82); }
+dialog p { margin-block: 1rem; color: var(--muted); }
+
+form { display: grid; gap: .8rem; max-width: 560px; margin-top: 1.5rem; }
+label { display: grid; gap: .3rem; font-size: .95rem; }
+input, textarea { font: inherit; color: var(--text); background: var(--bg-dark); border: 1.5px solid var(--line); border-radius: 8px; padding: .7rem; width: 100%; }
+input:focus, textarea:focus { border-color: var(--gold); outline: none; }
+#status { color: var(--gold); min-height: 1.6em; font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+
+/* ===== Contact ===== */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.2rem; margin-top: 1.5rem; align-items: start; }
+.contact form { margin: 0; max-width: none; }
+.contact input, .contact textarea { background: var(--bg-dark); }
+.social { display: grid; gap: 1rem; }
+.social a { display: flex; align-items: center; gap: 1rem; text-decoration: none; padding: 1rem 1.2rem; transition: transform .15s, border-color .15s; }
+.social a:hover { border-color: var(--gold); transform: translateX(4px); }
+.social span { font-size: 1.6rem; }
+.social small { display: block; color: var(--muted); overflow-wrap: anywhere; }
+
+/* ===== Animal guides ===== */
+section > h2, section > .sub { padding-right: 4.5rem; }
+button.pet {
+  position: absolute;
+  top: 4rem;
+  right: 0;
+  width: 3.6rem;
+  height: 3.6rem;
+  padding: 0;
+  font-size: 1.8rem;
+  background: var(--bg-dark);
+  border: 1.5px solid var(--cyan);
+}
+button.pet:hover { border-color: var(--gold); }
+.hero .pet { top: 1.5rem; }
+.pet span { display: block; animation: bob 3s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(6deg); } }
+#bubble { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); width: min(320px, 100% - 2rem); border: 2px solid var(--gold); z-index: 11; background: var(--bg-dark); }
+#bubble p { margin-block: .4rem .8rem; }
+#bubble small { display: block; color: var(--gold); margin-top: .8rem; }
+@media (prefers-reduced-motion: reduce) { .pet span { animation: none; } .social a { transition: none; } }
+
+/* ===== Scroll reveal: transform + opacity only ===== */
+.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .5s ease, transform .5s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .js .reveal { opacity: 1; transform: none; transition: none; } button, .btn { transition: none; } }
+</style>
+
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a href="#home"><b data-name></b></a>
+  <div class="links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<main class="wrap">
+  <section id="home" class="hero">
+    <h1 class="reveal">I build websites that feel good to use.</h1>
+    <p class="sub reveal">Hi, I’m <span data-name></span>, a front-end developer. Pick a skill to see where I’ve used it, or let chance choose a project for you.</p>
+    <div class="row reveal">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <button type="button" id="surprise">Surprise me</button>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="reveal">Featured projects</h2>
+    <p class="sub reveal">Open a card for the story behind it.</p>
+    <div class="row reveal" id="filters" role="group" aria-label="Filter projects by skill" style="margin-top:1rem"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="skills">
+    <h2 class="reveal">Skills</h2>
+    <p class="sub reveal">Choose one to filter the projects above.</p>
+    <div class="grid" id="skillGrid"></div>
+  </section>
+
+  <section id="about">
+    <h2 class="reveal">About me</h2>
+    <div class="grid">
+      <div class="card reveal"><h3>Who I am</h3><p>Hi , I'm Atik a front-end developer who has a strong desire to write cool and functional codes. rn I'm just working on website dev and landing pages but I won't be limiting myself to these works</p></div>
+      <div class="card reveal"><h3>How I work</h3><p>I start with the person using it, keep the design simple, then test on a real phone before calling it done.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="reveal">Say hello</h2>
+    <p class="sub reveal">Have an idea or a role in mind? Pick whichever way suits you.</p>
+    <div class="contact">
+    <div class="social reveal" id="social"></div>
+    <form id="form" class="card reveal">
+      <label>Atik<input id="from" required autocomplete="name"></label>
+      <label>Message<textarea id="msg" rows="4" required></textarea></label>
+      <div class="row">
+        <button type="button" class="primary" id="send">Open in email app</button>
+        <button type="button" id="copy">Copy message</button>
+      </div>
+      <p id="status" role="status"></p>
+    </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> <span data-name></span></div></footer>
+
+<aside id="bubble" class="card" aria-live="polite" hidden>
+  <h3 id="bTitle"></h3>
+  <p id="bText"></p>
+  <div class="row"><button type="button" id="bGo">Take me there</button><button type="button" id="bClose">Close</button></div>
+  <small id="bCount"></small>
+</aside>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <h3 id="mTitle"></h3>
+  <p id="mText"></p>
+  <div class="tags" id="mTags"></div>
+  <div class="row" style="margin-top:1.5rem">
+    <a class="btn primary" id="mLink" target="_blank" rel="noopener">View live site ↗</a>
+    <button type="button" id="clap"></button>
+    <button type="button" id="close">Close</button>
+  </div>
+</dialog>
+
+<script>
+/* ===== EDIT YOUR CONTENT HERE ===== */
+const SITE = {
+  name: "Atik",
+  email: "dahalatikraj01@gmail.com",
+  links: [ // icon, label, shown text, address
+    ["🐙","GitHub","github.com/Atik-codes","https://github.com/Atik-codes/"],
+    ["📸","Instagram","@_atik01","https://instagram.com/_atik01"],
+    // ["💼","LinkedIn","in/yourusername","https://linkedin.com/in/yourusername"],
+    ["✉️","Email","dahalatikraj01@gmail.com","mailto:dahalatikraj01@gmail.com"]
+  ],
+  projects: [
+    {id:"dreamhouse", title:"DreamHouse Contracting", short:"Website for a local contractor in Gauradaha, Nepal.", story:"A site for home construction, renovation, interiors and repairs, offering a free site visit and written quote.", tags:["HTML","CSS","Design"], url:"https://dreamhouse-constructions.dambardahal.workers.dev"},
+    {id:"baller", title:"The Baller", short:"Open the live project and take a look.", story:"One of my live web projects.", tags:["JavaScript"], url:"https://the-baller.onrender.com", wake:true}
+    // Add a new project: copy one line above. Cards and filters update themselves.
+  ],
+  skills: {HTML:"Semantic, accessible structure.", CSS:"Responsive layouts and motion.", JavaScript:"Interactivity without heavy tools.", APIs:"Fetching and showing live data.", Design:"Clear hierarchy and spacing."}
+};
+/* ===== App code ===== */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+const tagList = (box, tags) => box.replaceChildren(...tags.map(t => el("span", "", t)));
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch {} }
+};
+
+document.documentElement.classList.add("js");
+document.querySelectorAll("[data-name]").forEach(n => n.textContent = SITE.name);
+$("#year").textContent = new Date().getFullYear();
+
+let current;
+function openProject(p){
+  current = p;
+  $("#mTitle").textContent = p.title;
+  $("#mText").textContent = p.story;
+  tagList($("#mTags"), p.tags);
+  $("#mLink").href = p.url || "";
+  $("#mLink").hidden = !p.url;
+  paintClap();
+  $("#modal").showModal();
+}
+function paintClap(){
+  const on = store.get("clap-" + current.id) === "1";
+  $("#clap").setAttribute("aria-pressed", on);
+  $("#clap").textContent = on ? "👏 Applauded" : "👏 Applaud";
+}
+$("#clap").onclick = () => {
+  store.set("clap-" + current.id, store.get("clap-" + current.id) === "1" ? "0" : "1");
+  paintClap();
+};
+$("#close").onclick = () => $("#modal").close();
+$("#modal").onclick = e => { if (e.target === e.currentTarget) e.currentTarget.close(); };
+
+const cards = SITE.projects.map(p => {
+  const c = el("button", "card reveal"); c.type = "button";
+  const tags = el("span", "tags"); tagList(tags, p.tags);
+  c.append(el("h3", "", p.title), el("span", "", p.short), tags);
+  c.onclick = () => openProject(p);
+  $("#grid").append(c);
+  return c;
+});
+
+function filter(skill){
+  cards.forEach((c,i) => {
+    c.hidden = skill !== "All" && !SITE.projects[i].tags.includes(skill);
+    c.classList.add("in");
+  });
+  [...$("#filters").children].forEach(b => b.setAttribute("aria-pressed", b.textContent === skill));
+}
+const used = s => SITE.projects.some(p => p.tags.includes(s));
+["All", ...Object.keys(SITE.skills).filter(used)].forEach(s => {
+  const b = el("button", "", s); b.type = "button";
+  b.setAttribute("aria-pressed", s === "All");
+  b.onclick = () => filter(s);
+  $("#filters").append(b);
+});
+
+Object.entries(SITE.skills).forEach(([name, info]) => {
+  const card = el("div", "card reveal"), row = el("div", "row"), b = el("button", "", "Show " + name + " projects");
+  b.type = "button";
+  b.onclick = () => { filter(name); $("#projects").scrollIntoView(); };
+  if (used(name)) row.append(b);
+  card.append(el("h3", "", name), el("p", "", info), row);
+  $("#skillGrid").append(card);
+});
+
+$("#surprise").onclick = () => openProject(SITE.projects[Math.floor(Math.random() * SITE.projects.length)]);
+
+/* Contact: no server needed. Swap in a form service later if you like. */
+const message = () => $("#msg").value + "\n\nFrom: " + $("#from").value;
+$("#send").onclick = () => {
+  if (!$("#form").reportValidity()) return;
+  location.href = `mailto:${SITE.email}?subject=Portfolio hello&body=${encodeURIComponent(message())}`;
+  $("#status").textContent = "If no email app opened, use “Copy message” and send it to " + SITE.email;
+};
+$("#copy").onclick = async () => {
+  if (!$("#form").reportValidity()) return;
+  try { await navigator.clipboard.writeText(message()); $("#status").textContent = "Copied. Send it to " + SITE.email; }
+  catch { $("#status").textContent = "Couldn’t copy. Select your message and copy it, then send it to " + SITE.email; }
+};
+
+/* Contact links */
+SITE.links.forEach(([icon, label, shown, href]) => {
+  const a = el("a", "card"), text = el("div");
+  a.href = href; a.target = "_blank"; a.rel = "noopener";
+  text.append(el("b", "", label), el("small", "", shown));
+  a.append(el("span", "", icon), text);
+  $("#social").append(a);
+});
+
+/* Animal guides: one per section */
+const PETS = {
+  home: ["🐱","Mimi the cat","This is the welcome. Jump into the projects or let “Surprise me” pick one."],
+  projects: ["🦊","Finn the fox","These are the featured projects. Filter by skill, open a card and applaud the ones you like."],
+  skills: ["🐼","Pip the panda","These are the tools in use here. Choose one to see the matching projects."],
+  about: ["🐢","Tilly the turtle","A short introduction and the way of working behind the projects."],
+  contact: ["🦉","Ollie the owl","Say hello here: GitHub, Instagram, LinkedIn, email or a quick message."]
+};
+const met = new Set();
+let spot;
+Object.entries(PETS).forEach(([id, [icon, name, text]]) => {
+  const b = el("button", "pet"); b.type = "button";
+  b.setAttribute("aria-label", name + ", about this section");
+  b.append(el("span", "", icon));
+  b.onclick = () => {
+    spot = id; met.add(id);
+    $("#bTitle").textContent = icon + " " + name;
+    $("#bText").textContent = text;
+    $("#bCount").textContent = met.size === 5 ? "🎉 You found all five friends!" : `Friends found: ${met.size} of 5`;
+    $("#bubble").hidden = false;
+  };
+  $("#" + id).append(b);
+});
+$("#bClose").onclick = () => $("#bubble").hidden = true;
+$("#bGo").onclick = () => { $("#bubble").hidden = true; $("#" + spot).scrollIntoView(); };
+
+/* Wake sleeping free-tier servers early. We only send the request and ignore the reply.
+   The claude.ai preview blocks this; it works on your own hosting. */
+SITE.projects.filter(p => p.wake).forEach(p => fetch(p.url, {mode: "no-cors", cache: "no-store"}).catch(() => {}));
+
+/* Scroll reveal + active nav link */
+const items = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }), {threshold: .12});
+  items.forEach(n => reveal.observe(n));
+  const spy = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) document.querySelectorAll(".links a").forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  }), {rootMargin: "-40% 0px -55% 0px"});
+  document.querySelectorAll("section").forEach(s => spy.observe(s));
+} else items.forEach(n => n.classList.add("in"));
+</script>
+</body>
+</html>
